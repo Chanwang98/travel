@@ -67,7 +67,7 @@ let weatherState={loading:false,locations:[],range:null};
 let locationSearchTimer=null;
 
 function token(){ return localStorage.getItem("travelGithubToken") || "" }
-function canEdit(){ return Boolean(token()) }
+function canEdit(){ return Boolean(token() && fileSha) }
 function headers(auth=false){ const value={Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"}; if(auth&&token()) value.Authorization=`Bearer ${token()}`; return value }
 function decodeBase64(content){ const bytes=Uint8Array.from(atob(content.replace(/\n/g,"")),c=>c.charCodeAt(0)); return new TextDecoder().decode(bytes) }
 function encodeBase64(value){ const bytes=new TextEncoder().encode(value); let binary=""; bytes.forEach(byte=>binary+=String.fromCharCode(byte)); return btoa(binary) }
@@ -143,20 +143,32 @@ function getItemStatus(item,now=new Date()){
 }
 
 async function loadPlan(){
+  fileSha=null; applyAccessMode();
   try{
-    const authenticated=Boolean(token());
-    const response=await fetch(authenticated?`${API}?ref=main&t=${Date.now()}`:`${PUBLIC_DATA_URL}?t=${Date.now()}`,authenticated?{headers:headers(true)}:{cache:"no-store"});
-    if(!response.ok)throw new Error(`GitHub 读取失败 ${response.status}`);
-    const result=await response.json(),loaded=authenticated?JSON.parse(decodeBase64(result.content)):result; fileSha=authenticated?result.sha:null; dirty=false;
-    if(Array.isArray(loaded.plans)&&loaded.plans.length)planStore={version:1,plans:loaded.plans.map(normalizePlan)};
-    else{
-      const legacyResponse=await fetch(authenticated?`${LEGACY_API}?ref=main&t=${Date.now()}`:`${PUBLIC_LEGACY_URL}?t=${Date.now()}`,authenticated?{headers:headers(true)}:{cache:"no-store"});
-      if(!legacyResponse.ok)throw new Error("无法读取原有行程");
-      const legacyResult=await legacyResponse.json(); planStore={version:1,plans:[normalizePlan(authenticated?JSON.parse(decodeBase64(legacyResult.content)):legacyResult,0)]}; dirty=true;
+    let loaded, authenticated=false;
+    if(token()){
+      try{
+        const response=await fetch(API+"?ref=main&t="+Date.now(),{headers:headers(true),cache:"no-store"});
+        if(!response.ok)throw new Error("令牌读取失败 "+response.status);
+        const result=await response.json();
+        loaded=JSON.parse(decodeBase64(result.content));
+        fileSha=result.sha; authenticated=true;
+      }catch(error){console.warn("Authenticated read failed; using public read-only data",error);}
     }
-    const preferred=localStorage.getItem("travelActivePlanId"); plan=planStore.plans.find(value=>value.id===preferred)||planStore.plans[0]; localStorage.setItem("travelActivePlanId",plan.id);
-    render(); applyAccessMode(); setStatus(dirty?(token()?"原有行程待迁移 · 30秒内同步":"只读模式 · 点此连接编辑"):(token()?"已与 GitHub 同步":"只读模式 · 点此连接编辑"),dirty?"":"ok");
-  }catch(error){ setStatus("读取失败","error"); toast(error.message) }
+    if(!authenticated){
+      const response=await fetch(PUBLIC_DATA_URL+"?t="+Date.now(),{cache:"no-store"});
+      if(!response.ok)throw new Error("GitHub 读取失败 "+response.status);
+      loaded=await response.json();
+    }
+    if(!Array.isArray(loaded.plans)||!loaded.plans.length||!loaded.plans.every(value=>value&&Array.isArray(value.items)))throw new Error("旅行数据格式异常，已禁止写入");
+    const nextStore={version:1,plans:loaded.plans.map(normalizePlan)};
+    const preferred=localStorage.getItem("travelActivePlanId");
+    planStore=nextStore; dirty=false;
+    plan=planStore.plans.find(value=>value.id===preferred)||planStore.plans.find(value=>value.items.length)||planStore.plans[0];
+    localStorage.setItem("travelActivePlanId",plan.id);
+    render(); applyAccessMode();
+    setStatus(authenticated?"已与 GitHub 同步":token()?"只读模式 · 请更新令牌":"只读模式 · 点此连接编辑",authenticated||!token()?"ok":"error");
+  }catch(error){fileSha=null;applyAccessMode();setStatus("读取失败 · 点击重试","error");toast(error.message)}
 }
 
 function syncMeta(){
@@ -347,7 +359,7 @@ async function publishCalendar(options={}){
 }
 
 async function saveToGithub(options={}){
-  const automatic=Boolean(options.automatic); collectMeta();
+  const automatic=Boolean(options.automatic); if(!canEdit()){if(!automatic){$("settingsDialog").showModal();toast("请先成功读取云端数据并连接 GitHub")}return false} collectMeta();
   if(saving||(!dirty&&automatic))return false;
   if(!token()){
     setStatus("未同步 · 需要设置","error");
@@ -358,7 +370,7 @@ async function saveToGithub(options={}){
   try{
     const response=await fetch(API,{method:"PUT",headers:{...headers(true),"Content-Type":"application/json"},body:JSON.stringify({message:`Update travel plans ${new Date().toLocaleString("zh-CN")}`,content:encodeBase64(JSON.stringify(planStore,null,2)),sha:fileSha,branch:"main"})});
     const result=await response.json(); if(!response.ok)throw new Error(result.message||`保存失败 ${response.status}`); fileSha=result.content.sha;await saveCalendarFile(plan);dirty=false;setStatus("已与 GitHub 同步 · 日历已更新","ok");if(!automatic&&!options.calendar)toast("所有设备与订阅日历均已更新");return true;
-  }catch(error){setStatus("同步失败 · 点击重试","error");if(!automatic)toast(error.message);return false}finally{saving=false;$("saveBtn").disabled=false}
+  }catch(error){setStatus("同步失败 · 点击重试","error");if(!automatic)toast(error.message);return false}finally{saving=false;applyAccessMode()}
 }
 function exportWord(){ collectMeta(); const rows=plan.items.map(x=>`<tr><td>${escapeHtml(x.date)}</td><td>${escapeHtml(x.startTime)}–${escapeHtml(x.endTime)}</td><td>${escapeHtml(x.title)}<br>${escapeHtml(x.location)}</td><td>${escapeHtml(x.transport)}<br>${escapeHtml(x.details)}</td><td>${escapeHtml(x.note)}</td></tr>`).join(""); const html=`<meta charset="utf-8"><h1>${escapeHtml(plan.title)}</h1><table border="1" cellpadding="8"><tr><th>日期</th><th>时间</th><th>行程</th><th>类型</th><th>备注</th></tr>${rows}</table>`;const url=URL.createObjectURL(new Blob(["\ufeff",html],{type:"application/msword"}));const a=document.createElement("a");a.href=url;a.download=`${plan.title}.doc`;a.click();URL.revokeObjectURL(url) }
 
