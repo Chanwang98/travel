@@ -4,7 +4,7 @@
     {
       "id": "trip-1792475170447-dg6o8",
       "createdAt": "2026-10-20T05:46:10.447Z",
-      "updatedAt": "2026-12-09T09:43:50.453Z",
+      "updatedAt": "2026-12-09T09:45:50.451Z",
       "timezone": "Asia/Shanghai",
       "title": "新年闯浙沪",
       "destination": "宁波、上海",
@@ -28,21 +28,35 @@
           "timezone": "Asia/Shanghai"
         }
       ],
-      "dateRange": "2027.2.9",
+      "dateRange": "2027.2.8",
       "companions": "2",
       "items": [
         {
-          "id": "item-1796808770909",
-          "date": "2027年2月9日 · 周二",
-          "startTime": "11:20",
-          "endTime": "13:05",
+          "id": "item-1796809486981",
+          "date": "2027年2月8日 · 周一",
+          "startTime": "15:02",
+          "endTime": "16:11",
           "linkedPrevious": false,
           "timeMode": "fixedEnd",
-          "durationMinutes": 105,
+          "durationMinutes": 69,
+          "title": "交通出行",
+          "location": "淄博北 - 青岛机场",
+          "transport": "高铁",
+          "details": "G2631",
+          "note": ""
+        },
+        {
+          "id": "item-1796808770909",
+          "date": "2027年2月8日 · 周一",
+          "startTime": "18:55",
+          "endTime": "20:55",
+          "linkedPrevious": false,
+          "timeMode": "fixedEnd",
+          "durationMinutes": 120,
           "title": "交通出行",
           "location": "青岛胶东国际机场 - 栎社国际机场",
           "transport": "飞机",
-          "details": "MU5243",
+          "details": "MU5652",
           "note": ""
         }
       ]
