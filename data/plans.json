@@ -4,7 +4,7 @@
     {
       "id": "trip-1792475170447-dg6o8",
       "createdAt": "2026-10-20T05:46:10.447Z",
-      "updatedAt": "2026-12-09T09:34:50.634Z",
+      "updatedAt": "2026-12-09T09:36:20.652Z",
       "timezone": "Asia/Shanghai",
       "title": "新年闯浙沪",
       "destination": "宁波、上海",
@@ -31,6 +31,20 @@
       "dateRange": "2027.2.9",
       "companions": "2",
       "items": [
+        {
+          "id": "item-1796808922880",
+          "date": "2027年2月9日 · 周二",
+          "startTime": "08:13",
+          "endTime": "09:27",
+          "linkedPrevious": false,
+          "timeMode": "fixedEnd",
+          "durationMinutes": 74,
+          "title": "交通出行",
+          "location": "淄博北 - 青岛机场",
+          "transport": "火车",
+          "details": "G5577",
+          "note": ""
+        },
         {
           "id": "item-1796808770909",
           "date": "2027年2月9日 · 周二",
