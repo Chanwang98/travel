@@ -4,7 +4,7 @@
     {
       "id": "trip-1792475170447-dg6o8",
       "createdAt": "2026-10-20T05:46:10.447Z",
-      "updatedAt": "2026-12-12T12:10:41.904Z",
+      "updatedAt": "2026-12-12T12:11:11.916Z",
       "timezone": "Asia/Shanghai",
       "title": "新年闯浙沪",
       "destination": "宁波、上海",
@@ -48,15 +48,15 @@
         {
           "id": "item-1796808770909",
           "date": "2027年2月8日 · 周一",
-          "startTime": "18:55",
-          "endTime": "20:55",
+          "startTime": "16:45",
+          "endTime": "18:25",
           "linkedPrevious": false,
           "timeMode": "fixedEnd",
-          "durationMinutes": 120,
+          "durationMinutes": 100,
           "title": "交通出行",
           "location": "青岛胶东国际机场 - 栎社国际机场",
           "transport": "飞机",
-          "details": "MU5652",
+          "details": "SC4885",
           "note": ""
         },
         {
