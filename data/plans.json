@@ -4,7 +4,7 @@
     {
       "id": "trip-1792475170447-dg6o8",
       "createdAt": "2026-10-20T05:46:10.447Z",
-      "updatedAt": "2026-12-12T12:11:41.909Z",
+      "updatedAt": "2026-12-12T12:12:12.412Z",
       "timezone": "Asia/Shanghai",
       "title": "新年闯浙沪",
       "destination": "宁波、上海",
@@ -71,7 +71,7 @@
           "location": "青岛胶东国际机场 - 栎社国际机场",
           "transport": "飞机",
           "details": "SC4885",
-          "note": "父母航班"
+          "note": "Parents flight"
         }
       ]
     },
