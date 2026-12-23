@@ -4,7 +4,7 @@
     {
       "id": "trip-1792475170447-dg6o8",
       "createdAt": "2026-10-20T05:46:10.447Z",
-      "updatedAt": "2026-12-23T10:06:55.216Z",
+      "updatedAt": "2026-12-23T10:07:25.739Z",
       "timezone": "Asia/Shanghai",
       "title": "新年闯浙沪",
       "destination": "宁波、上海",
@@ -53,7 +53,7 @@
           "linkedPrevious": true,
           "timeMode": "duration",
           "durationMinutes": 60,
-          "title": "酒店休息",
+          "title": "回家",
           "location": "东方剑桥御庭苑",
           "transport": "打车",
           "details": "",
