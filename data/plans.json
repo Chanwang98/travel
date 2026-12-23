@@ -4,7 +4,7 @@
     {
       "id": "trip-1792475170447-dg6o8",
       "createdAt": "2026-10-20T05:46:10.447Z",
-      "updatedAt": "2026-12-23T10:20:55.804Z",
+      "updatedAt": "2026-12-23T10:22:25.297Z",
       "timezone": "Asia/Shanghai",
       "title": "新年闯浙沪",
       "destination": "宁波、上海",
@@ -63,14 +63,14 @@
           "id": "item-1798021207183",
           "date": "2027年2月8日 · 周一",
           "startTime": "21:00",
-          "endTime": "22:00",
+          "endTime": "21:45",
           "linkedPrevious": true,
           "timeMode": "duration",
-          "durationMinutes": 60,
+          "durationMinutes": 45,
           "title": "晚餐",
-          "location": "",
-          "transport": "步行",
-          "details": "",
+          "location": "上海市普陀区长寿路1118号-2",
+          "transport": "打车",
+          "details": "金强牛肉面长寿路店",
           "note": ""
         },
         {
