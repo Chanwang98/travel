@@ -4,7 +4,7 @@
     {
       "id": "trip-1792475170447-dg6o8",
       "createdAt": "2026-10-20T05:46:10.447Z",
-      "updatedAt": "2026-12-23T10:12:25.291Z",
+      "updatedAt": "2026-12-23T10:13:25.300Z",
       "timezone": "Asia/Shanghai",
       "title": "新年闯浙沪",
       "destination": "宁波、上海",
@@ -28,7 +28,7 @@
           "timezone": "Asia/Shanghai"
         }
       ],
-      "dateRange": "2027.2.8–2.9",
+      "dateRange": "2027.2.8–2.10",
       "companions": "2",
       "items": [
         {
@@ -70,6 +70,20 @@
           "title": "起床洗漱-上海ALL DAY",
           "location": "",
           "transport": "休息",
+          "details": "",
+          "note": ""
+        },
+        {
+          "id": "item-1798020736582",
+          "date": "2027年2月10日 · 周三",
+          "startTime": "09:00",
+          "endTime": "10:00",
+          "linkedPrevious": false,
+          "timeMode": "duration",
+          "durationMinutes": 60,
+          "title": "杭州ALL-DAY 晚上回上海",
+          "location": "",
+          "transport": "高铁",
           "details": "",
           "note": ""
         }
