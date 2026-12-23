@@ -4,7 +4,7 @@
     {
       "id": "trip-1792475170447-dg6o8",
       "createdAt": "2026-10-20T05:46:10.447Z",
-      "updatedAt": "2026-12-23T10:10:55.291Z",
+      "updatedAt": "2026-12-23T10:12:25.291Z",
       "timezone": "Asia/Shanghai",
       "title": "新年闯浙沪",
       "destination": "宁波、上海",
@@ -67,7 +67,7 @@
           "linkedPrevious": false,
           "timeMode": "fixedEnd",
           "durationMinutes": 60,
-          "title": "起床洗漱",
+          "title": "起床洗漱-上海ALL DAY",
           "location": "",
           "transport": "休息",
           "details": "",
