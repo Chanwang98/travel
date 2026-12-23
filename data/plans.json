@@ -4,7 +4,7 @@
     {
       "id": "trip-1792475170447-dg6o8",
       "createdAt": "2026-10-20T05:46:10.447Z",
-      "updatedAt": "2026-12-23T10:13:55.292Z",
+      "updatedAt": "2026-12-23T10:14:25.298Z",
       "timezone": "Asia/Shanghai",
       "title": "新年闯浙沪",
       "destination": "宁波、上海",
@@ -28,7 +28,7 @@
           "timezone": "Asia/Shanghai"
         }
       ],
-      "dateRange": "2027.2.8–2.10",
+      "dateRange": "2027.2.8–2.12",
       "companions": "2",
       "items": [
         {
@@ -84,6 +84,34 @@
           "title": "杭州ALL-DAY 晚上去宁波",
           "location": "",
           "transport": "高铁",
+          "details": "",
+          "note": ""
+        },
+        {
+          "id": "item-1798020828655",
+          "date": "2027年2月11日 · 周四",
+          "startTime": "10:00",
+          "endTime": "11:00",
+          "linkedPrevious": false,
+          "timeMode": "duration",
+          "durationMinutes": 60,
+          "title": "宁波ALL DAY",
+          "location": "",
+          "transport": "步行",
+          "details": "",
+          "note": ""
+        },
+        {
+          "id": "item-1798020852619",
+          "date": "2027年2月12日 · 周五",
+          "startTime": "11:00",
+          "endTime": "12:00",
+          "linkedPrevious": false,
+          "timeMode": "duration",
+          "durationMinutes": 60,
+          "title": "返程",
+          "location": "",
+          "transport": "步行",
           "details": "",
           "note": ""
         }
