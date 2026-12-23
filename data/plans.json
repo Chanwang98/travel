@@ -4,7 +4,7 @@
     {
       "id": "trip-1792475170447-dg6o8",
       "createdAt": "2026-10-20T05:46:10.447Z",
-      "updatedAt": "2026-12-17T00:45:53.543Z",
+      "updatedAt": "2026-12-23T10:06:55.216Z",
       "timezone": "Asia/Shanghai",
       "title": "新年闯浙沪",
       "destination": "宁波、上海",
@@ -43,6 +43,20 @@
           "location": "青岛胶东国际机场 - 上海虹桥国际机场",
           "transport": "飞机",
           "details": "MU5530",
+          "note": ""
+        },
+        {
+          "id": "item-1798020317638",
+          "date": "2027年2月8日 · 周一",
+          "startTime": "20:00",
+          "endTime": "21:00",
+          "linkedPrevious": true,
+          "timeMode": "duration",
+          "durationMinutes": 60,
+          "title": "酒店休息",
+          "location": "东方剑桥御庭苑",
+          "transport": "打车",
+          "details": "",
           "note": ""
         }
       ]
